@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "nuvem-voyage-worker",
+	"main": "src/index.js",
+	"compatibility_date": "2024-05-02",
+	"kv_namespaces": [
+		{
+			"binding": "KV",
+			"id": "22318e8e4db64ee9b0e8c8e75a231a77",
+			"remote": true
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "nuvem-voyage-db",
+			"database_id": "1c7092e9-4aef-4109-ab04-37653938f0da"
+		}
+	],
+	"ai": {
+		"binding": "AI"
+	}
+}

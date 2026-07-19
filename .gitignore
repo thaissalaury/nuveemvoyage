@@ -1,0 +1,6 @@
+# Ignore dependencies and temporary files
+node_modules/
+.wrangler/
+package-lock.json
+dist/
+.dev.vars

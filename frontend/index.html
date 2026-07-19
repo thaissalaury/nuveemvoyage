@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuvemVoyage — Seu Planejador de Viagens Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Hero Section -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-icon">✈️</span>
+        <span class="logo-text">Nuvem<b>Voyage</b></span>
+      </div>
+      <p class="subtitle">Planeje seu roteiro, encurte seus links e consulte nosso guia inteligente por inteligência artificial.</p>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Grid of Features -->
+    <div class="features-grid">
+      
+      <!-- Feature 1: Roteiro & Atividades (D1 SQL) -->
+      <section class="card glass-card" id="roteiro-section">
+        <div class="card-header">
+          <div class="badge badge-d1">D1 Database</div>
+          <h2>Atividades & Roteiro</h2>
+          <p class="card-desc">Crie e acompanhe as tarefas da sua viagem. Tudo salvo de forma permanente no banco de dados.</p>
+        </div>
+        
+        <div class="card-body">
+          <form id="todo-form" class="form-row">
+            <input type="text" id="todo-input" placeholder="Ex: Comprar passagens de trem..." required>
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+          </form>
+
+          <div class="todo-list-container">
+            <ul id="todo-list" class="todo-list">
+              <!-- Dynamically populated -->
+              <li class="loading-state">Carregando atividades...</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature 2: Atalhos e Encurtador (KV Storage) -->
+      <section class="card glass-card" id="links-section">
+        <div class="card-header">
+          <div class="badge badge-kv">KV Storage</div>
+          <h2>Atalhos do Roteiro</h2>
+          <p class="card-desc">Encurte links longos do Google Maps, reservas de hotéis ou passagens para facilitar o acesso.</p>
+        </div>
+
+        <div class="card-body">
+          <form id="shorten-form" class="form-column">
+            <div class="input-group">
+              <label for="long-url-input">URL Longa</label>
+              <input type="url" id="long-url-input" placeholder="https://www.google.com/maps/place/..." required>
+            </div>
+            
+            <div class="form-row">
+              <div class="input-group" style="flex: 1;">
+                <label for="custom-code-input">Código Curto (Opcional)</label>
+                <input type="text" id="custom-code-input" placeholder="ex: hotel-paris" maxlength="20">
+              </div>
+              <button type="submit" class="btn btn-accent btn-align-bottom">Encurtar Link</button>
+            </div>
+          </form>
+
+          <div class="shortened-container">
+            <h3>Links Criados</h3>
+            <ul id="links-list" class="links-list">
+              <!-- Dynamically populated or empty state -->
+              <li class="empty-state">Nenhum link encurtado ainda.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature 3: Guia IA (Workers AI) -->
+      <section class="card glass-card wide-card" id="ai-section">
+        <div class="card-header">
+          <div class="badge badge-ai">Workers AI</div>
+          <h2>Guia Turístico IA</h2>
+          <p class="card-desc">Tem alguma dúvida sobre seu destino? Peça para o assistente explicar o local ou listar dicas em português simples.</p>
+        </div>
+
+        <div class="card-body">
+          <form id="ai-form" class="form-row">
+            <input type="text" id="ai-input" placeholder="Ex: Qual é a história do Coliseu de Roma e melhor época para visitar?" required>
+            <button type="submit" class="btn btn-purple">Consultar Guia</button>
+          </form>
+
+          <div class="ai-response-box" id="ai-response-box">
+            <div class="ai-response-placeholder">
+              <span class="ai-icon">✨</span>
+              <p>Digite sua dúvida acima e clique em "Consultar Guia" para receber dicas geradas por IA.</p>
+            </div>
+            <div class="ai-response-content hidden" id="ai-response-content">
+              <!-- Response will be typed out here -->
+            </div>
+            <div class="ai-loading hidden" id="ai-loading">
+              <div class="spinner"></div>
+              <span>Explorando o mundo para você...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="wrap">
+      <p>NuvemVoyage — Projeto Complementar de Computação em Nuvem.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
